@@ -16,9 +16,11 @@ test("Instagram button uses realkiorae only for that tracking source", () => {
   const defaultIg = getPublicSocialLinks("ig-itskiorae").find((row) => row.id === "instagram");
   const redditIg = getPublicSocialLinks("reddit-kikumori").find((row) => row.id === "instagram");
   const realIg = getPublicSocialLinks("ig-realkiorae").find((row) => row.id === "instagram");
+  const kikuraesIg = getPublicSocialLinks("ig-kikuraes").find((row) => row.id === "instagram");
   assert.equal(defaultIg.href, "https://www.instagram.com/itskiorae/");
   assert.equal(redditIg.href, "https://www.instagram.com/itskiorae/");
   assert.equal(realIg.href, "https://www.instagram.com/realkiorae/");
+  assert.equal(kikuraesIg.href, "https://www.instagram.com/kikuraes/");
   assert.equal(getPublicSocialLinks("").find((row) => row.id === "instagram").href, "https://www.instagram.com/itskiorae/");
 });
 
@@ -26,6 +28,11 @@ test("traffic source ids are unique and do not embed destination URLs", () => {
   const ids = TRAFFIC_SOURCES.map((row) => row.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(isKnownSourceId("ig-itskiorae"), true);
+  assert.equal(isKnownSourceId("ig-kikuraes"), true);
+  assert.equal(
+    TRAFFIC_SOURCES.find((row) => row.id === "ig-kikuraes")?.destEnv,
+    "EXCLUSIVE_DESTINATION_URL_IG_KIKURAES",
+  );
   assert.equal(isKnownSourceId("fb-kikumori"), true);
   assert.equal(isKnownSourceId("instagram"), false);
   assert.equal(sourceIdFromPathname("/s/fb-kikumori"), "fb-kikumori");

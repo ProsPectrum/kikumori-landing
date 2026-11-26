@@ -101,6 +101,7 @@ Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy
 | `EXCLUSIVE_DESTINATION_URL` | fallback OF URL if source is unknown |
 | `EXCLUSIVE_DESTINATION_URL_IG_ITSKIORAE` | OF tracking link for Instagram itskiorae |
 | `EXCLUSIVE_DESTINATION_URL_IG_REALKIORAE` | OF tracking link for Instagram realkiorae |
+| `EXCLUSIVE_DESTINATION_URL_IG_KIKURAES` | OF tracking link for Instagram kikuraes |
 | `EXCLUSIVE_DESTINATION_URL_X_KIKUMORII` | OF tracking link for X KikuMorii |
 | `EXCLUSIVE_DESTINATION_URL_X_REALKIORAE` | OF tracking link for X RealKioRae |
 | `EXCLUSIVE_DESTINATION_URL_REDDIT_KIKUMORI` | OF tracking link for Reddit kikumori |
@@ -111,6 +112,7 @@ Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy
 | `TOKEN_STORE` | leave unset (or do not set `memory`) |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | `https://www.instagram.com/itskiorae/` (default Instagram button) |
 | `NEXT_PUBLIC_INSTAGRAM_URL_REALKIORAE` | `https://www.instagram.com/realkiorae/` (only after `/s/ig-realkiorae`) |
+| `NEXT_PUBLIC_INSTAGRAM_URL_KIKURAES` | `https://www.instagram.com/kikuraes/` (only after `/s/ig-kikuraes`) |
 | `NEXT_PUBLIC_X_URL` | `https://x.com/KikuMorii` |
 
 `SECRETS_SCAN_OMIT_KEYS` in `netlify.toml` covers the public Turnstile site key plus the server destination env names so Netlify’s scan does not fail on the server bundle. Do not omit `TURNSTILE_SECRET_KEY`.
@@ -150,6 +152,7 @@ Put these in each social profile, not the bare domain:
 | --- | --- |
 | Instagram itskiorae | `https://kikurae.com/s/ig-itskiorae` |
 | Instagram realkiorae | `https://kikurae.com/s/ig-realkiorae` |
+| Instagram kikuraes | `https://kikurae.com/s/ig-kikuraes` |
 | X KikuMorii | `https://kikurae.com/s/x-kikumorii` |
 | X RealKioRae | `https://kikurae.com/s/x-realkiorae` |
 | Reddit kikumori | `https://kikurae.com/s/reddit-kikumori` |
