@@ -76,7 +76,7 @@ export function middleware(request) {
   }
 
   if (classified.kind === "entry") {
-    if (/^\/(links|privacy|terms|report|stats)(\/|$)/.test(path)) {
+    if (/^\/(privacy|terms|report|stats)(\/|$)/.test(path)) {
       const dest = new URL(`${path}${querySuffix || request.nextUrl.search}`, hub);
       const response = NextResponse.redirect(dest, 302);
       applyCookies(request, response, parsed.sourceId);

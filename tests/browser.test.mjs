@@ -3,6 +3,7 @@ import { test } from "node:test";
 
 import {
   attributionFromHostAndQuery,
+  getEntryHandoffHref,
   getLinksHandoffHref,
   legacyRedirectLocation,
   parseAttribution,
@@ -21,8 +22,10 @@ import {
 import { sourceIdFromHostname } from "../lib/hosts.js";
 
 const entry = "https://instk.itsraecos.com/";
+const entryWithUtm =
+  "https://instk.itsraecos.com/?utm_source=instagram&utm_medium=bio&utm_campaign=social&account=kikuraes";
 const links =
-  "https://itsraecos.com/links?utm_source=instagram&utm_medium=bio&utm_campaign=social&account=kikuraes";
+  "https://instk.itsraecos.com/links?utm_source=instagram&utm_medium=bio&utm_campaign=social&account=kikuraes";
 
 const igIos =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 320.0.0.0.0";
@@ -67,28 +70,29 @@ test("hostname mapping and allowlisted query select the account", () => {
   );
 });
 
-test("handoff target is hub /links with attribution", () => {
+test("handoff stays on the entry subdomain", () => {
+  assert.equal(getEntryHandoffHref(entry), entryWithUtm);
   assert.equal(getLinksHandoffHref(entry), links);
   assert.equal(getHandoffPageUrl("https://onlyfans.com/kikumori/c41"), "");
 });
 
-test("Instagram iOS uses extbrowser with the encoded /links URL", () => {
-  const target = getLinksHandoffHref(entry);
+test("Instagram iOS uses extbrowser with the encoded entry URL", () => {
+  const target = getEntryHandoffHref(entry);
   const plan = getExternalHandoff({ userAgent: igIos, href: target });
   assert.equal(plan.type, "scheme");
-  assert.equal(plan.schemeUrl, buildInstagramIosHandoffUrl(links));
-  assert.equal(plan.schemeUrl.includes(encodeURIComponent(links)), true);
+  assert.equal(plan.schemeUrl, buildInstagramIosHandoffUrl(entryWithUtm));
+  assert.equal(plan.schemeUrl.includes(encodeURIComponent(entryWithUtm)), true);
   assert.equal(plan.schemeUrl.includes("onlyfans"), false);
 });
 
-test("Android in-app browsers use HTTPS intent to /links", () => {
-  const target = getLinksHandoffHref(entry);
+test("Android in-app browsers use HTTPS intent to the entry host", () => {
+  const target = getEntryHandoffHref(entry);
   const plan = getExternalHandoff({ userAgent: igAndroid, href: target });
   assert.equal(plan.type, "scheme");
-  assert.equal(plan.schemeUrl, buildAndroidIntentUrl(links));
+  assert.equal(plan.schemeUrl, buildAndroidIntentUrl(entryWithUtm));
   assert.match(
     plan.schemeUrl,
-    /^intent:\/\/itsraecos.com\/links\?utm_source=instagram&utm_medium=bio&utm_campaign=social&account=kikuraes#Intent;/,
+    /^intent:\/\/instk.itsraecos.com\/\?utm_source=instagram&utm_medium=bio&utm_campaign=social&account=kikuraes#Intent;/,
   );
   assert.equal(plan.schemeUrl.includes("onlyfans"), false);
 });

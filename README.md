@@ -147,7 +147,7 @@ Turnstile does **not** require the site to be proxied through Cloudflare. You on
 
 ### Tracking links for bios
 
-Put the entry subdomain in each social bio. Host selects the network/account; Open in Browser continues to `https://itsraecos.com/links` with UTM query. Old `/s/...` links 301 onto the matching subdomain.
+Put the entry subdomain in each social bio. Host selects the network/account. In-app Click It opens the same subdomain in Safari/Chrome; Click It in a real browser continues to `/links` on that host with UTM query. Old `/s/...` links 301 onto the matching subdomain.
 
 | Account | Bio URL |
 | --- | --- |

@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-import { getLinksHandoffHref } from "@/lib/attribution";
+import { getExternalHandoffHref } from "@/lib/attribution";
 import {
   HANDOFF_SESSION_KEY,
   HANDOFF_WATCH_MS,
@@ -51,7 +51,7 @@ function writeSessionFlag(value) {
 export function resolveHandoffTarget() {
   if (typeof window === "undefined") return "";
   return (
-    getLinksHandoffHref(window.location.href) ||
+    getExternalHandoffHref(window.location.href) ||
     getHandoffPageUrl(window.location.href) ||
     window.location.href
   );

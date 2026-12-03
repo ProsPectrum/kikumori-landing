@@ -27,7 +27,7 @@ function InterstitialBody({ creator }) {
           onClick={openInBrowser}
           className="mt-8 w-full rounded-full bg-black px-5 py-4 text-[17px] font-bold text-white transition active:scale-[0.99]"
         >
-          Open in Browser
+          Click It
         </button>
         <p className="mt-4 min-h-5 text-sm text-neutral-400" role="status">
           {handoff?.status || ""}
