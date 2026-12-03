@@ -11,7 +11,7 @@ function InterstitialBody({ creator }) {
   function openInBrowser() {
     const info = getClientBrowserInfo();
     if (info.inAppBrowser) {
-      handoff?.retry?.();
+      handoff?.tryHandoff?.({ manual: true });
       return;
     }
     const target = getLinksHandoffHref(window.location.href);
@@ -39,7 +39,7 @@ function InterstitialBody({ creator }) {
 
 export default function InterstitialView({ creator }) {
   return (
-    <InAppHandoffProvider>
+    <InAppHandoffProvider auto={false} fallbackModal={false}>
       <InterstitialBody creator={creator} />
     </InAppHandoffProvider>
   );

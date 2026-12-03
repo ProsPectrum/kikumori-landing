@@ -57,7 +57,11 @@ export function resolveHandoffTarget() {
   );
 }
 
-export function InAppHandoffProvider({ children, auto = true }) {
+export function InAppHandoffProvider({
+  children,
+  auto = true,
+  fallbackModal = true,
+}) {
   const [modalOpen, setModalOpen] = useState(false);
   const [pageUrl, setPageUrl] = useState("");
   const [canRetry, setCanRetry] = useState(false);
@@ -95,13 +99,14 @@ export function InAppHandoffProvider({ children, auto = true }) {
     timerRef.current = window.setTimeout(() => {
       stopWatch();
       if (!leftRef.current) {
-        writeSessionFlag("shown");
-        setStatus("");
         setPageUrl(resolveHandoffTarget());
+        setStatus("");
+        if (!fallbackModal) return;
+        writeSessionFlag("shown");
         setModalOpen(true);
       }
     }, HANDOFF_WATCH_MS);
-  }, [stopWatch]);
+  }, [fallbackModal, stopWatch]);
 
   const launchScheme = useCallback((schemeUrl) => {
     if (!schemeUrl) return;
@@ -130,9 +135,11 @@ export function InAppHandoffProvider({ children, auto = true }) {
       );
 
       if (plan.type === "fallback") {
-        writeSessionFlag("shown");
         setStatus("");
-        setModalOpen(true);
+        if (fallbackModal) {
+          writeSessionFlag("shown");
+          setModalOpen(true);
+        }
         return plan;
       }
 
@@ -146,7 +153,7 @@ export function InAppHandoffProvider({ children, auto = true }) {
       const flag = readSessionFlag();
       if (flag === "shown") {
         setStatus("");
-        setModalOpen(true);
+        if (fallbackModal) setModalOpen(true);
         return plan;
       }
 
@@ -157,7 +164,7 @@ export function InAppHandoffProvider({ children, auto = true }) {
       startWatch();
       return plan;
     },
-    [launchScheme, startWatch],
+    [fallbackModal, launchScheme, startWatch],
   );
 
   useEffect(() => {
@@ -198,17 +205,19 @@ export function InAppHandoffProvider({ children, auto = true }) {
       }}
     >
       {children}
-      <InAppBrowserModal
-        open={modalOpen}
-        onClose={() => {
-          stopWatch();
-          writeSessionFlag("shown");
-          setStatus("");
-          setModalOpen(false);
-        }}
-        pageUrl={pageUrl}
-        onTryAgain={canRetry ? retry : undefined}
-      />
+      {fallbackModal ? (
+        <InAppBrowserModal
+          open={modalOpen}
+          onClose={() => {
+            stopWatch();
+            writeSessionFlag("shown");
+            setStatus("");
+            setModalOpen(false);
+          }}
+          pageUrl={pageUrl}
+          onTryAgain={canRetry ? retry : undefined}
+        />
+      ) : null}
     </InAppHandoffContext.Provider>
   );
 }
