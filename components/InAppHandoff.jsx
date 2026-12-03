@@ -101,7 +101,10 @@ export function InAppHandoffProvider({
       if (!leftRef.current) {
         setPageUrl(resolveHandoffTarget());
         setStatus("");
-        if (!fallbackModal) return;
+        if (!fallbackModal) {
+          writeSessionFlag("");
+          return;
+        }
         writeSessionFlag("shown");
         setModalOpen(true);
       }
@@ -143,7 +146,7 @@ export function InAppHandoffProvider({
         return plan;
       }
 
-      if (manual) {
+      if (manual || !fallbackModal) {
         setModalOpen(false);
         launchScheme(plan.schemeUrl);
         startWatch();
