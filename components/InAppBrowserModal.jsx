@@ -2,7 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-export default function InAppBrowserModal({ open, onClose, pageUrl }) {
+export default function InAppBrowserModal({
+  open,
+  onClose,
+  pageUrl,
+  onTryAgain,
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -50,6 +55,15 @@ export default function InAppBrowserModal({ open, onClose, pageUrl }) {
           >
             {copied ? "Link copied" : "Copy link"}
           </button>
+          {onTryAgain ? (
+            <button
+              type="button"
+              onClick={onTryAgain}
+              className="rounded-full border border-white/15 px-5 py-3 text-sm text-[#cfc6b8]"
+            >
+              Try again
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={onClose}

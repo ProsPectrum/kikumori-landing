@@ -111,8 +111,8 @@ Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy
 | `UPSTASH_REDIS_REST_TOKEN` | from Upstash |
 | `TOKEN_STORE` | leave unset (or do not set `memory`) |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | `https://www.instagram.com/itskiorae/` (default Instagram button) |
-| `NEXT_PUBLIC_INSTAGRAM_URL_REALKIORAE` | `https://www.instagram.com/realkiorae/` (only after `/s/ig-realkiorae`) |
-| `NEXT_PUBLIC_INSTAGRAM_URL_KIKURAES` | `https://www.instagram.com/kikuraes/` (only after `/s/ig-kikuraes`) |
+| `NEXT_PUBLIC_INSTAGRAM_URL_REALKIORAE` | `https://www.instagram.com/realkiorae/` (only after `account=realkiorae` on Instagram) |
+| `NEXT_PUBLIC_INSTAGRAM_URL_KIKURAES` | `https://www.instagram.com/kikuraes/` (only after `account=kikuraes` on Instagram) |
 | `NEXT_PUBLIC_X_URL` | `https://x.com/KikuMorii` |
 
 `SECRETS_SCAN_OMIT_KEYS` in `netlify.toml` covers the public Turnstile site key plus the server destination env names so Netlify’s scan does not fail on the server bundle. Do not omit `TURNSTILE_SECRET_KEY`.
@@ -146,23 +146,23 @@ Turnstile does **not** require the site to be proxied through Cloudflare. You on
 
 ### Tracking links for bios
 
-Put these in each social profile, not the bare domain:
+Put these in each social profile. Attribution is query-only (`utm_source`, `utm_medium`, `utm_campaign`, `account`). Old `/s/...` links 301 to this format.
 
 | Account | Bio URL |
 | --- | --- |
-| Instagram itskiorae | `https://kikurae.com/s/ig-itskiorae` |
-| Instagram realkiorae | `https://kikurae.com/s/ig-realkiorae` |
-| Instagram kikuraes | `https://kikurae.com/s/ig-kikuraes` |
-| X KikuMorii | `https://kikurae.com/s/x-kikumorii` |
-| X RealKioRae | `https://kikurae.com/s/x-realkiorae` |
-| Reddit kikumori | `https://kikurae.com/s/reddit-kikumori` |
-| Facebook Kiku Mori | `https://kikurae.com/s/fb-kikumori` |
+| Instagram itskiorae | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=itskiorae` |
+| Instagram realkiorae | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=realkiorae` |
+| Instagram kikuraes | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=kikuraes` |
+| X KikuMorii | `https://kikurae.com/?utm_source=x&utm_medium=bio&utm_campaign=main&account=kikumorii` |
+| X RealKioRae | `https://kikurae.com/?utm_source=x&utm_medium=bio&utm_campaign=main&account=realkiorae` |
+| Reddit kikumori | `https://kikurae.com/?utm_source=reddit&utm_medium=bio&utm_campaign=main&account=kikumori` |
+| Facebook Kiku Mori | `https://kikurae.com/?utm_source=facebook&utm_medium=bio&utm_campaign=main&account=kikumori` |
 
 Stats: `https://kikurae.com/stats` (password = `STATS_PASSWORD`). Daily counters live in Upstash Redis — no extra SQL database.
 
 ### 4. After go-live
 
-1. Open `https://kikurae.com` — SFW landing, no exclusive URL in View Source.
+1. Open `https://kikurae.com/links` — SFW links hub, no exclusive URL in View Source.
 2. Exclusive card → real Turnstile (not the dummy always-pass widget).
 3. After success, one-time `/r/...` then OnlyFans.
 4. Repeat `/r/...` → 410/403.

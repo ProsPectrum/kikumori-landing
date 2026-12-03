@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           visitor is human before an age-gated redirect is issued.
         </p>
       </div>
-      <Link href="/" className="mt-10 inline-block text-sm text-[#f4d7c5]">
+      <Link href="/links" className="mt-10 inline-block text-sm text-[#f4d7c5]">
         ← Back to profile
       </Link>
     </main>

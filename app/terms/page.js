@@ -19,7 +19,7 @@ export default function TermsPage() {
           granted only after a successful human verification step.
         </p>
       </div>
-      <Link href="/" className="mt-10 inline-block text-sm text-[#f4d7c5]">
+      <Link href="/links" className="mt-10 inline-block text-sm text-[#f4d7c5]">
         ← Back to profile
       </Link>
     </main>

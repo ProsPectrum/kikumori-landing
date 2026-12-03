@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 
 import { getClientBrowserInfo } from "@/lib/browser";
-import InAppBrowserModal from "./InAppBrowserModal";
+import { useInAppHandoff } from "./InAppHandoff";
 import { sendEvent } from "./trackClientEvent";
 import TurnstileModal from "./TurnstileModal";
 
@@ -14,9 +14,8 @@ export default function ExclusiveButton({
   imageAlt,
   caption,
   sourceId = "",
-  shareUrl = "",
 }) {
-  const [inAppOpen, setInAppOpen] = useState(false);
+  const handoff = useInAppHandoff();
   const [turnstileOpen, setTurnstileOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -71,7 +70,7 @@ export default function ExclusiveButton({
     }
     const info = getClientBrowserInfo();
     if (info.inAppBrowser) {
-      setInAppOpen(true);
+      handoff?.retry?.();
       return;
     }
     sendEvent("turnstile_started", { blockId });
@@ -123,18 +122,6 @@ export default function ExclusiveButton({
           {error}
         </p>
       ) : null}
-      <InAppBrowserModal
-        open={inAppOpen}
-        onClose={() => setInAppOpen(false)}
-        pageUrl={
-          shareUrl ||
-          (typeof window === "undefined"
-            ? ""
-            : sourceId
-              ? `${window.location.origin}/s/${sourceId}`
-              : window.location.href)
-        }
-      />
       <TurnstileModal
         open={turnstileOpen}
         siteKey={siteKey}

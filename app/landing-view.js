@@ -31,9 +31,6 @@ export async function LandingView({ sourceId = "", recordView = false }) {
     userAgent: headerList.get("user-agent") || "",
   });
 
-  const origin = (process.env.SITE_URL || "").replace(/\/$/, "");
-  const shareUrl = safeSource && origin ? `${origin}/s/${safeSource}` : "";
-
   return (
     <CreatorProfile
       creator={getCreatorProfile(safeSource)}
@@ -41,7 +38,6 @@ export async function LandingView({ sourceId = "", recordView = false }) {
       exclusiveBlockId={EXCLUSIVE_BLOCK_ID}
       turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""}
       sourceId={safeSource}
-      shareUrl={shareUrl}
     />
   );
 }
