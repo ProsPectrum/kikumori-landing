@@ -83,7 +83,7 @@ See `.env.example`. Critical:
 
 ## Launch: Cloudflare Turnstile, kikurae.com, Netlify
 
-Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy Turnstile keys stay local only.
+Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, xk, xr, rd, fb) serve the interstitial only. Hosting is **Netlify**. Dummy Turnstile keys stay local only.
 
 ### 1. Netlify site
 
@@ -94,8 +94,9 @@ Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy
 
 | Variable | Value |
 | --- | --- |
-| `SITE_URL` | `https://kikurae.com` |
-| `ALLOWED_ORIGINS` | `https://kikurae.com,https://www.kikurae.com` |
+| `SITE_URL` | `https://itsraecos.com` |
+| `NEXT_PUBLIC_HUB_URL` | `https://itsraecos.com` |
+| `ALLOWED_ORIGINS` | hub + all entry origins (`https://insti.itsraecos.com`, …) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | from Cloudflare Turnstile |
 | `TURNSTILE_SECRET_KEY` | from Cloudflare Turnstile (server only) |
 | `EXCLUSIVE_DESTINATION_URL` | fallback OF URL if source is unknown |
@@ -106,7 +107,7 @@ Production hostname: **kikurae.com**. Hosting is **Netlify** (not Vercel). Dummy
 | `EXCLUSIVE_DESTINATION_URL_X_REALKIORAE` | OF tracking link for X RealKioRae |
 | `EXCLUSIVE_DESTINATION_URL_REDDIT_KIKUMORI` | OF tracking link for Reddit kikumori |
 | `EXCLUSIVE_DESTINATION_URL_FB_KIKUMORI` | OF tracking link for Facebook Kiku Mori |
-| `STATS_PASSWORD` | password for `https://kikurae.com/stats` |
+| `STATS_PASSWORD` | password for `https://itsraecos.com/stats` |
 | `UPSTASH_REDIS_REST_URL` | from [Upstash](https://upstash.com/) |
 | `UPSTASH_REDIS_REST_TOKEN` | from Upstash |
 | `TOKEN_STORE` | leave unset (or do not set `memory`) |
@@ -140,29 +141,29 @@ Turnstile does **not** require the site to be proxied through Cloudflare. You on
 
 1. Open [Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile).
 2. Create a widget, mode **Managed**.
-3. Hostnames: `kikurae.com`, `www.kikurae.com`, and `localhost` (for local testing with the real keys).
+3. Hostnames: `itsraecos.com`, `www.itsraecos.com`, entry subdomains (`insti`, `instr`, `instk`, `xk`, `xr`, `rd`, `fb`), and `localhost`.
 4. Put the **site key** and **secret key** into Netlify env (table above).
 5. Redeploy so `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is baked into the client bundle.
 
 ### Tracking links for bios
 
-Put these in each social profile. Attribution is query-only (`utm_source`, `utm_medium`, `utm_campaign`, `account`). Old `/s/...` links 301 to this format.
+Put the entry subdomain in each social bio. Host selects the network/account; Open in Browser continues to `https://itsraecos.com/links` with UTM query. Old `/s/...` links 301 onto the matching subdomain.
 
 | Account | Bio URL |
 | --- | --- |
-| Instagram itskiorae | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=itskiorae` |
-| Instagram realkiorae | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=realkiorae` |
-| Instagram kikuraes | `https://kikurae.com/?utm_source=instagram&utm_medium=bio&utm_campaign=main&account=kikuraes` |
-| X KikuMorii | `https://kikurae.com/?utm_source=x&utm_medium=bio&utm_campaign=main&account=kikumorii` |
-| X RealKioRae | `https://kikurae.com/?utm_source=x&utm_medium=bio&utm_campaign=main&account=realkiorae` |
-| Reddit kikumori | `https://kikurae.com/?utm_source=reddit&utm_medium=bio&utm_campaign=main&account=kikumori` |
-| Facebook Kiku Mori | `https://kikurae.com/?utm_source=facebook&utm_medium=bio&utm_campaign=main&account=kikumori` |
+| Instagram itskiorae | `https://insti.itsraecos.com/` |
+| Instagram realkiorae | `https://instr.itsraecos.com/` |
+| Instagram kikuraes | `https://instk.itsraecos.com/` |
+| X KikuMorii | `https://xk.itsraecos.com/` |
+| X RealKioRae | `https://xr.itsraecos.com/` |
+| Reddit kikumori | `https://rd.itsraecos.com/` |
+| Facebook Kiku Mori | `https://fb.itsraecos.com/` |
 
-Stats: `https://kikurae.com/stats` (password = `STATS_PASSWORD`). Daily counters live in Upstash Redis — no extra SQL database.
+Stats: `https://itsraecos.com/stats` (password = `STATS_PASSWORD`). Daily counters live in Upstash Redis — no extra SQL database.
 
 ### 4. After go-live
 
-1. Open `https://kikurae.com/links` — SFW links hub, no exclusive URL in View Source.
+1. Open `https://itsraecos.com/links` — SFW links hub, no exclusive URL in View Source.
 2. Exclusive card → real Turnstile (not the dummy always-pass widget).
 3. After success, one-time `/r/...` then OnlyFans.
 4. Repeat `/r/...` → 410/403.

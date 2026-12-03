@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 
 import { getClientBrowserInfo } from "@/lib/browser";
+import AgeGateModal from "./AgeGateModal";
 import { useInAppHandoff } from "./InAppHandoff";
 import { sendEvent } from "./trackClientEvent";
 import TurnstileModal from "./TurnstileModal";
@@ -16,6 +17,7 @@ export default function ExclusiveButton({
   sourceId = "",
 }) {
   const handoff = useInAppHandoff();
+  const [ageOpen, setAgeOpen] = useState(false);
   const [turnstileOpen, setTurnstileOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -73,8 +75,7 @@ export default function ExclusiveButton({
       handoff?.retry?.();
       return;
     }
-    sendEvent("turnstile_started", { blockId });
-    setTurnstileOpen(true);
+    setAgeOpen(true);
   }
 
   return (
@@ -122,6 +123,16 @@ export default function ExclusiveButton({
           {error}
         </p>
       ) : null}
+      <AgeGateModal
+        open={ageOpen}
+        onAdult={() => {
+          setAgeOpen(false);
+          sendEvent("turnstile_started", { blockId });
+          setTurnstileOpen(true);
+        }}
+        onMinor={() => setAgeOpen(false)}
+        onCancel={() => setAgeOpen(false)}
+      />
       <TurnstileModal
         open={turnstileOpen}
         siteKey={siteKey}

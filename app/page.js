@@ -14,15 +14,21 @@ export const dynamic = "force-dynamic";
 export default async function Home({ searchParams }) {
   const params = await searchParams;
   const jar = await cookies();
-  const fromQuery = resolveSourceId({ searchParams: params, cookieValue: "" });
+  const host = (await headers()).get("host") || "";
+  const fromRequest = resolveSourceId({
+    searchParams: params,
+    hostname: host,
+    cookieValue: "",
+  });
   const sourceId =
-    fromQuery ||
+    fromRequest ||
     resolveSourceId({
       searchParams: params,
+      hostname: host,
       cookieValue: jar.get(SOURCE_COOKIE)?.value,
     });
 
-  if (fromQuery) {
+  if (fromRequest) {
     const headerList = await headers();
     const ip = getClientIp({ headers: headerList });
     const limited = await enforceRateLimit({
@@ -31,11 +37,11 @@ export default async function Home({ searchParams }) {
       windowSeconds: 60,
     });
     if (limited.allowed) {
-      await recordPageView(fromQuery);
+      await recordPageView(fromRequest);
     }
     await trackEvent({
       event: "landing_view",
-      source: fromQuery,
+      source: fromRequest,
       campaign: "",
       userAgent: headerList.get("user-agent") || "",
     });
