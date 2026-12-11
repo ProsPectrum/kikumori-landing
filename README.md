@@ -83,7 +83,7 @@ See `.env.example`. Critical:
 
 ## Launch: Cloudflare Turnstile, kikurae.com, Netlify
 
-Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, xk, xr, rd, fb) serve the interstitial only. Hosting is **Netlify**. Dummy Turnstile keys stay local only.
+Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, instc, xk, xr, rd, fb) serve the interstitial only. Hosting is **Netlify**. Dummy Turnstile keys stay local only.
 
 ### 1. Netlify site
 
