@@ -83,7 +83,7 @@ See `.env.example`. Critical:
 
 ## Launch: Cloudflare Turnstile, kikurae.com, Netlify
 
-Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, instc, xk, xr, rd, fb) serve the interstitial only. Hosting is **Netlify**. Dummy Turnstile keys stay local only.
+Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, instc, instd, xk, xr, rd, fb) serve the interstitial only. Hosting is **Netlify**. Dummy Turnstile keys stay local only.
 
 ### 1. Netlify site
 
@@ -103,6 +103,8 @@ Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, instc,
 | `EXCLUSIVE_DESTINATION_URL_IG_ITSKIORAE` | OF tracking link for Instagram itskiorae |
 | `EXCLUSIVE_DESTINATION_URL_IG_REALKIORAE` | OF tracking link for Instagram realkiorae |
 | `EXCLUSIVE_DESTINATION_URL_IG_KIKURAES` | OF tracking link for Instagram kikuraes |
+| `EXCLUSIVE_DESTINATION_URL_IG_KIKURAECOS` | OF tracking link for Instagram kikuraecos |
+| `EXCLUSIVE_DESTINATION_URL_IG_KIKUDOLLXO` | OF tracking link for Instagram kikudollxo |
 | `EXCLUSIVE_DESTINATION_URL_X_KIKUMORII` | OF tracking link for X KikuMorii |
 | `EXCLUSIVE_DESTINATION_URL_X_REALKIORAE` | OF tracking link for X RealKioRae |
 | `EXCLUSIVE_DESTINATION_URL_REDDIT_KIKUMORI` | OF tracking link for Reddit kikumori |
@@ -114,6 +116,8 @@ Production hub: **itsraecos.com**. Entry subdomains (insti, instr, instk, instc,
 | `NEXT_PUBLIC_INSTAGRAM_URL` | `https://www.instagram.com/itskiorae/` (default Instagram button) |
 | `NEXT_PUBLIC_INSTAGRAM_URL_REALKIORAE` | `https://www.instagram.com/realkiorae/` (only after `account=realkiorae` on Instagram) |
 | `NEXT_PUBLIC_INSTAGRAM_URL_KIKURAES` | `https://www.instagram.com/kikuraes/` (only after `account=kikuraes` on Instagram) |
+| `NEXT_PUBLIC_INSTAGRAM_URL_KIKURAECOS` | `https://www.instagram.com/kikuraecos/` (only after `account=kikuraecos` on Instagram) |
+| `NEXT_PUBLIC_INSTAGRAM_URL_KIKUDOLLXO` | `https://www.instagram.com/kikudollxo/` (only after `account=kikudollxo` on Instagram) |
 | `NEXT_PUBLIC_X_URL` | `https://x.com/KikuMorii` |
 
 `SECRETS_SCAN_OMIT_KEYS` in `netlify.toml` covers the public Turnstile site key plus the server destination env names so Netlify’s scan does not fail on the server bundle. Do not omit `TURNSTILE_SECRET_KEY`.
@@ -141,7 +145,7 @@ Turnstile does **not** require the site to be proxied through Cloudflare. You on
 
 1. Open [Turnstile](https://dash.cloudflare.com/?to=/:account/turnstile).
 2. Create a widget, mode **Managed**.
-3. Hostnames: `itsraecos.com`, `www.itsraecos.com`, entry subdomains (`insti`, `instr`, `instk`, `xk`, `xr`, `rd`, `fb`), and `localhost`.
+3. Hostnames: `itsraecos.com`, `www.itsraecos.com`, entry subdomains (`insti`, `instr`, `instk`, `instc`, `instd`, `xk`, `xr`, `rd`, `fb`), and `localhost`.
 4. Put the **site key** and **secret key** into Netlify env (table above).
 5. Redeploy so `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is baked into the client bundle.
 
@@ -154,6 +158,8 @@ Put the entry subdomain in each social bio. Host selects the network/account. In
 | Instagram itskiorae | `https://insti.itsraecos.com/` |
 | Instagram realkiorae | `https://instr.itsraecos.com/` |
 | Instagram kikuraes | `https://instk.itsraecos.com/` |
+| Instagram kikuraecos | `https://instc.itsraecos.com/` |
+| Instagram kikudollxo | `https://instd.itsraecos.com/` |
 | X KikuMorii | `https://xk.itsraecos.com/` |
 | X RealKioRae | `https://xr.itsraecos.com/` |
 | Reddit kikumori | `https://rd.itsraecos.com/` |

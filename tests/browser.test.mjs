@@ -41,6 +41,7 @@ const safari =
 test("hostname mapping and allowlisted query select the account", () => {
   assert.equal(sourceIdFromHostname("insti.itsraecos.com"), "ig-itskiorae");
   assert.equal(sourceIdFromHostname("instc.itsraecos.com"), "ig-kikuraecos");
+  assert.equal(sourceIdFromHostname("instd.itsraecos.com"), "ig-kikudollxo");
   assert.equal(sourceIdFromHostname("xr.itsraecos.com"), "x-realkiorae");
   assert.equal(sourceIdFromHostname("fb.itsraecos.com"), "fb-kikumori");
   assert.equal(sourceIdFromLocation("https://itsraecos.com/s/ig-kikuraes"), "");
